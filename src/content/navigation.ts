@@ -1,17 +1,16 @@
 import { z } from 'zod';
 
 /**
- * The eight navigable sections of the Portfolio_Site.
+ * The seven navigable sections of the Portfolio_Site.
  *
  * Req 1.8: the Navigation_Control provides one distinct activatable target for
- * each of the About, Skills, Experience, Projects, Homelab, Hobbies,
+ * each of the About, Skills, Experience, Homelab, Hobbies,
  * Certifications, and Contact sections.
  */
 export const SectionId = z.enum([
   'about',
   'skills',
   'experience',
-  'projects',
   'homelab',
   'hobbies',
   'certifications',

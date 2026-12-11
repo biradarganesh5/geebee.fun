@@ -5,7 +5,6 @@ import Avatar from '../components/Avatar.astro';
 import AgeCounter from '../components/AgeCounter.tsx';
 import AboutSection from '../components/AboutSection.astro';
 import SkillsSection from '../components/SkillsSection.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import HomelabSection from '../components/HomelabSection.astro';
 import HobbiesSection from '../components/HobbiesSection.astro';
@@ -29,19 +28,18 @@ import { profile } from '../content/profile';
  * 1:1 onto their subjects.
  *
  * Section ownership:
- * - Body-only components (AboutSection, SkillsSection, ProjectsSection,
+ * - Body-only components (AboutSection, SkillsSection,
  *   HomelabSection, HobbiesSection, ResumeSection, ContactSection) are wrapped
  *   here in their `<section>` landmark + `<h2>`.
  * - CertificationsSection owns its own `<section id="certifications">` + `<h2>`,
  *   so it is rendered directly. Each nav-target section id (about, skills,
- *   experience, projects, homelab, hobbies, certifications, contact)
+ *   experience, homelab, hobbies, certifications, contact)
  *   therefore appears exactly once, alongside the non-target hero.
  */
 
 // Section landmark + heading classes shared by the composed sections. Text
 // sections stay narrow for readability; card grids can widen as needed.
 const sectionClass = 'mx-auto max-w-2xl scroll-mt-24 px-4 py-8';
-const wideSectionClass = 'mx-auto max-w-2xl scroll-mt-24 px-4 py-8';
 const headingClass = 'text-3xl font-semibold tracking-tight md:text-4xl';
 ---
 
@@ -179,16 +177,6 @@ const headingClass = 'text-3xl font-semibold tracking-tight md:text-4xl';
          after Work Experience. -->
     <CertificationsSection />
 
-    <!-- Projects_Section landmark + heading wrap the body-only ProjectsSection.
-         Uses the wider wrapper for the card grid. -->
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      class={wideSectionClass}
-    >
-      <h2 id="projects-heading" class={headingClass}>Projects</h2>
-      <ProjectsSection />
-    </section>
 
     <!-- Homelab_Section landmark + heading wrap the body-only HomelabSection
          plus a before/after compare slider. The slider has no srcs yet, so it

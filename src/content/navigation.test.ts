@@ -16,7 +16,6 @@ const SECTION_IDS = [
   'about',
   'skills',
   'experience',
-  'projects',
   'homelab',
   'hobbies',
   'certifications',
@@ -104,7 +103,7 @@ describe('NavTargets schema (Property 9)', () => {
   it('accepts a distinct multi-section subset', () => {
     const valid = [
       { sectionId: 'about', label: 'About' },
-      { sectionId: 'projects', label: 'Projects' },
+      { sectionId: 'homelab', label: 'Homelab' },
     ];
     expect(NavTargets.safeParse(valid).success).toBe(true);
   });

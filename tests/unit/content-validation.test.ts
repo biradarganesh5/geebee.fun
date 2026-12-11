@@ -40,7 +40,6 @@ import { ProfileSchema, profile } from '../../src/content/profile';
 import { AboutSchema, aboutContent } from '../../src/content/about';
 import { Skills, skills } from '../../src/content/skills';
 import { Education, education } from '../../src/content/education';
-import { Projects, projects } from '../../src/content/projects';
 
 /**
  * The registry of content validators. Each entry re-parses a module's exported
@@ -63,13 +62,12 @@ const contentValidators: Array<{ name: string; validate: () => void }> = [
   { name: 'about', validate: () => AboutSchema.parse(aboutContent) },
   { name: 'skills', validate: () => Skills.parse(skills) },
   { name: 'education', validate: () => Education.parse(education) },
-  { name: 'projects', validate: () => Projects.parse(projects) },
 ];
 
 describe('build-time content validation', () => {
   it('registers a validator for every content module', () => {
     // Guards against a content module being added without a validator wired in.
-    expect(contentValidators.length).toBe(14);
+    expect(contentValidators.length).toBe(13);
   });
 
   it.each(contentValidators)(
